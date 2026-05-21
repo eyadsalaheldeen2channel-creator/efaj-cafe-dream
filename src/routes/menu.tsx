@@ -1,8 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus, ShoppingBag } from "lucide-react";
+import { toast } from "sonner";
 import { Layout } from "@/components/Layout";
 import { categories, products } from "@/data/menu";
+import { useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/menu")({
   head: () => ({
@@ -21,6 +23,12 @@ export const Route = createFileRoute("/menu")({
 function MenuPage() {
   const [active, setActive] = useState<string>("hot");
   const filtered = products.filter((p) => p.category === active);
+  const { add, count, subtotal } = useCart();
+
+  const onAdd = (id: string, name: string) => {
+    add(id);
+    toast.success(`تم إضافة ${name} للسلة`, { duration: 1800 });
+  };
 
   return (
     <>
