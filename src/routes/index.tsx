@@ -20,8 +20,8 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const featured = products.filter((p) => ["p2", "p4", "p10"].includes(p.id));
-  const desserts = products.filter((p) => p.category === "dessert");
+  const featured = products.filter((p) => ["coffee", "tea-mint", "nescafe"].includes(p.id));
+  const desserts = products.filter((p) => p.category === "snacks").slice(0, 3);
 
   return (
     <>
