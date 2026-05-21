@@ -1,8 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus, ShoppingBag } from "lucide-react";
+import { toast } from "sonner";
 import { Layout } from "@/components/Layout";
 import { categories, products } from "@/data/menu";
+import { useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/menu")({
   head: () => ({
@@ -21,6 +23,12 @@ export const Route = createFileRoute("/menu")({
 function MenuPage() {
   const [active, setActive] = useState<string>("hot");
   const filtered = products.filter((p) => p.category === active);
+  const { add, count, subtotal } = useCart();
+
+  const onAdd = (id: string, name: string) => {
+    add(id);
+    toast.success(`تم إضافة ${name} للسلة`, { duration: 1800 });
+  };
 
   return (
     <>
@@ -58,6 +66,30 @@ function MenuPage() {
         </div>
       </section>
 
+      {/* FLOATING CART */}
+      {count > 0 && (
+        <div className="fixed bottom-6 inset-x-0 z-40 px-5 pointer-events-none">
+          <Link
+            to="/order"
+            className="pointer-events-auto mx-auto max-w-md flex items-center justify-between glass-strong shadow-gold rounded-2xl px-5 py-3 animate-fade-up hover:scale-[1.02] transition-transform"
+          >
+            <div className="flex items-center gap-3">
+              <div className="relative size-11 grid place-items-center rounded-xl bg-gradient-gold shadow-gold">
+                <ShoppingBag className="size-5 text-primary-foreground" />
+                <span className="absolute -top-1 -left-1 size-5 grid place-items-center rounded-full bg-ember text-white text-[10px] font-bold">
+                  {count}
+                </span>
+              </div>
+              <div>
+                <div className="text-xs text-muted-foreground">السلة</div>
+                <div className="font-extrabold">{subtotal} ج.م</div>
+              </div>
+            </div>
+            <span className="btn-gold rounded-xl px-4 py-2 text-sm font-bold">إتمام الطلب</span>
+          </Link>
+        </div>
+      )}
+
       {/* PRODUCTS GRID */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-5">
@@ -89,7 +121,10 @@ function MenuPage() {
                     </div>
                   </div>
                   <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
-                  <button className="w-full btn-outline-gold rounded-xl py-2.5 text-sm font-bold inline-flex items-center justify-center gap-2 group-hover:btn-gold transition-all">
+                  <button
+                    onClick={() => onAdd(p.id, p.name)}
+                    className="w-full btn-outline-gold rounded-xl py-2.5 text-sm font-bold inline-flex items-center justify-center gap-2 group-hover:btn-gold transition-all"
+                  >
                     <Plus className="size-4" />
                     أضف للسلة
                   </button>

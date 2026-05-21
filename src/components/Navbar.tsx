@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, X, Coffee } from "lucide-react";
+import { Menu, X, Coffee, ShoppingBag } from "lucide-react";
+import { useCart } from "@/lib/cart";
 
 const links = [
   { to: "/", label: "الرئيسية" },
@@ -12,6 +13,7 @@ const links = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { count } = useCart();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -67,9 +69,15 @@ export function Navbar() {
 
           <Link
             to="/order"
-            className="hidden md:inline-flex items-center gap-2 btn-gold px-5 py-2.5 rounded-xl text-sm font-bold"
+            className="hidden md:inline-flex items-center gap-2 btn-gold px-5 py-2.5 rounded-xl text-sm font-bold relative"
           >
-            اطلب الآن
+            <ShoppingBag className="size-4" />
+            السلة
+            {count > 0 && (
+              <span className="absolute -top-2 -left-2 size-6 grid place-items-center rounded-full bg-ember text-white text-[11px] font-extrabold ring-2 ring-background">
+                {count}
+              </span>
+            )}
           </Link>
 
           <button
