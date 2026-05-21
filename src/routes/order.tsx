@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Minus, Plus, Trash2, ShoppingBag, Truck, Store, MessageCircle } from "lucide-react";
+import { toast } from "sonner";
 import { Layout } from "@/components/Layout";
 import { products } from "@/data/menu";
+import { useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/order")({
   head: () => ({
@@ -21,20 +23,22 @@ export const Route = createFileRoute("/order")({
 const featured = products.slice(0, 8);
 
 function OrderPage() {
-  const [cart, setCart] = useState<Record<string, number>>({ p1: 1, p13: 1 });
+  const { items, subtotal, add, sub, remove, clear } = useCart();
   const [mode, setMode] = useState<"delivery" | "pickup">("delivery");
 
-  const items = Object.entries(cart)
-    .map(([id, qty]) => ({ p: products.find((x) => x.id === id)!, qty }))
-    .filter((x) => x.p && x.qty > 0);
-
-  const subtotal = useMemo(() => items.reduce((s, i) => s + i.p.price * i.qty, 0), [items]);
   const delivery = mode === "delivery" ? 25 : 0;
-  const total = subtotal + delivery;
+  const total = useMemo(() => subtotal + delivery, [subtotal, delivery]);
 
-  const add = (id: string) => setCart((c) => ({ ...c, [id]: (c[id] ?? 0) + 1 }));
-  const sub = (id: string) => setCart((c) => ({ ...c, [id]: Math.max(0, (c[id] ?? 0) - 1) }));
-  const remove = (id: string) => setCart((c) => { const n = { ...c }; delete n[id]; return n; });
+  const onAdd = (id: string, name: string) => {
+    add(id);
+    toast.success(`تم إضافة ${name}`, { duration: 1500 });
+  };
+
+  const onCheckout = () => {
+    if (items.length === 0) return;
+    toast.success("تم تأكيد طلبك! هنتواصل معاك خلال دقائق");
+    clear();
+  };
 
   const waMessage = encodeURIComponent(
     `طلب جديد من EFAJ:\n${items.map((i) => `• ${i.p.name} × ${i.qty} = ${i.p.price * i.qty} ج.م`).join("\n")}\n\nالإجمالي: ${total} ج.م\nطريقة الاستلام: ${mode === "delivery" ? "توصيل" : "استلام من الفرع"}`
@@ -72,7 +76,7 @@ function OrderPage() {
                     <div className="mt-2 flex items-center justify-between">
                       <span className="text-gold font-bold">{p.price} ج.م</span>
                       <button
-                        onClick={() => add(p.id)}
+                        onClick={() => onAdd(p.id, p.name)}
                         className="btn-gold size-9 grid place-items-center rounded-lg"
                         aria-label="add"
                       >
@@ -154,6 +158,7 @@ function OrderPage() {
             </div>
 
             <button
+              onClick={onCheckout}
               disabled={items.length === 0}
               className="w-full btn-gold rounded-xl py-3.5 font-extrabold disabled:opacity-50 disabled:cursor-not-allowed"
             >
