@@ -1,0 +1,104 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { Plus } from "lucide-react";
+import { Layout } from "@/components/Layout";
+import { categories, products } from "@/data/menu";
+
+export const Route = createFileRoute("/menu")({
+  head: () => ({
+    meta: [
+      { title: "المنيو — EFAJ Café" },
+      { name: "description", content: "تصفح منيو إفجاج: قهوة ساخنة، مثلجة، عصائر، ميلك شيك، حلويات وفطار." },
+    ],
+  }),
+  component: () => (
+    <Layout>
+      <MenuPage />
+    </Layout>
+  ),
+});
+
+function MenuPage() {
+  const [active, setActive] = useState<string>("hot");
+  const filtered = products.filter((p) => p.category === active);
+
+  return (
+    <>
+      <section className="relative py-20 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 to-transparent" />
+        <div className="relative max-w-7xl mx-auto px-5 text-center space-y-5">
+          <div className="text-gold text-sm font-bold tracking-widest animate-fade-up">⸺ المنيو</div>
+          <h1 className="text-5xl md:text-7xl font-extrabold animate-fade-up delay-100">
+            <span className="text-gradient-gold">طعم</span> فوق الوصف
+          </h1>
+          <p className="text-muted-foreground max-w-2xl mx-auto text-lg animate-fade-up delay-200">
+            اختار صنفك المفضل من تشكيلة إفجاج المختارة بعناية. كل صنف محضّر باحترافية ومكوّنات فاخرة.
+          </p>
+        </div>
+      </section>
+
+      {/* CATEGORY TABS */}
+      <section className="sticky top-20 z-30 py-4">
+        <div className="max-w-7xl mx-auto px-5">
+          <div className="glass-strong rounded-2xl p-2 flex gap-2 overflow-x-auto">
+            {categories.map((c) => (
+              <button
+                key={c.id}
+                onClick={() => setActive(c.id)}
+                className={`shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold transition-all ${
+                  active === c.id
+                    ? "btn-gold shadow-gold"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
+                }`}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PRODUCTS GRID */}
+      <section className="py-16">
+        <div className="max-w-7xl mx-auto px-5">
+          <div key={active} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filtered.map((p, i) => (
+              <article
+                key={p.id}
+                className="group glass rounded-3xl overflow-hidden hover-lift animate-fade-up"
+                style={{ animationDelay: `${i * 0.07}s` }}
+              >
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    loading="lazy"
+                    width={800} height={600}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+                  <div className="absolute top-4 right-4 glass-strong rounded-full px-3 py-1 text-xs font-bold text-gold">
+                    {categories.find((c) => c.id === p.category)?.name}
+                  </div>
+                </div>
+                <div className="p-6 space-y-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-xl font-extrabold leading-tight">{p.name}</h3>
+                    <div className="text-gold font-extrabold text-xl whitespace-nowrap">
+                      {p.price} <span className="text-xs text-muted-foreground font-normal">ج.م</span>
+                    </div>
+                  </div>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
+                  <button className="w-full btn-outline-gold rounded-xl py-2.5 text-sm font-bold inline-flex items-center justify-center gap-2 group-hover:btn-gold transition-all">
+                    <Plus className="size-4" />
+                    أضف للسلة
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
