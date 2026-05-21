@@ -21,7 +21,7 @@ export const Route = createFileRoute("/menu")({
 });
 
 function MenuPage() {
-  const [active, setActive] = useState<string>("hot");
+  const [active, setActive] = useState<string>("drinks");
   const filtered = products.filter((p) => p.category === active);
   const { add, count, subtotal } = useCart();
 
