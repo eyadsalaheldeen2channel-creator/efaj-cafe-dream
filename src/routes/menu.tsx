@@ -66,6 +66,30 @@ function MenuPage() {
         </div>
       </section>
 
+      {/* FLOATING CART */}
+      {count > 0 && (
+        <div className="fixed bottom-6 inset-x-0 z-40 px-5 pointer-events-none">
+          <Link
+            to="/order"
+            className="pointer-events-auto mx-auto max-w-md flex items-center justify-between glass-strong shadow-gold rounded-2xl px-5 py-3 animate-fade-up hover:scale-[1.02] transition-transform"
+          >
+            <div className="flex items-center gap-3">
+              <div className="relative size-11 grid place-items-center rounded-xl bg-gradient-gold shadow-gold">
+                <ShoppingBag className="size-5 text-primary-foreground" />
+                <span className="absolute -top-1 -left-1 size-5 grid place-items-center rounded-full bg-ember text-white text-[10px] font-bold">
+                  {count}
+                </span>
+              </div>
+              <div>
+                <div className="text-xs text-muted-foreground">السلة</div>
+                <div className="font-extrabold">{subtotal} ج.م</div>
+              </div>
+            </div>
+            <span className="btn-gold rounded-xl px-4 py-2 text-sm font-bold">إتمام الطلب</span>
+          </Link>
+        </div>
+      )}
+
       {/* PRODUCTS GRID */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-5">
