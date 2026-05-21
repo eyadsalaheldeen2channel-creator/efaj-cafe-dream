@@ -97,7 +97,10 @@ function MenuPage() {
                     </div>
                   </div>
                   <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
-                  <button className="w-full btn-outline-gold rounded-xl py-2.5 text-sm font-bold inline-flex items-center justify-center gap-2 group-hover:btn-gold transition-all">
+                  <button
+                    onClick={() => onAdd(p.id, p.name)}
+                    className="w-full btn-outline-gold rounded-xl py-2.5 text-sm font-bold inline-flex items-center justify-center gap-2 group-hover:btn-gold transition-all"
+                  >
                     <Plus className="size-4" />
                     أضف للسلة
                   </button>
