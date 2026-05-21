@@ -26,7 +26,7 @@ function OrderPage() {
   const { items, subtotal, add, sub, remove, clear } = useCart();
   const [mode, setMode] = useState<"delivery" | "pickup">("delivery");
 
-  const delivery = mode === "delivery" ? 25 : 0;
+  const delivery = mode === "delivery" ? 1 : 0;
   const total = useMemo(() => subtotal + delivery, [subtotal, delivery]);
 
   const onAdd = (id: string, name: string) => {
