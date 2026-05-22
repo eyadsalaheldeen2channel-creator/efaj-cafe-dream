@@ -10,7 +10,7 @@ export const Route = createFileRoute("/menu")({
   head: () => ({
     meta: [
       { title: "المنيو — EFAJ Café" },
-      { name: "description", content: "تصفح منيو إفجاج: قهوة ساخنة، مثلجة، عصائر، ميلك شيك، حلويات وفطار." },
+      { name: "description", content: "تصفح منيو إيفاچ: قهوة ساخنة، مثلجة، عصائر، ميلك شيك، حلويات وفطار." },
     ],
   }),
   component: () => (
@@ -40,7 +40,7 @@ function MenuPage() {
             <span className="text-gradient-gold">طعم</span> فوق الوصف
           </h1>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg animate-fade-up delay-200">
-            اختار صنفك المفضل من تشكيلة إفجاج المختارة بعناية. كل صنف محضّر باحترافية ومكوّنات فاخرة.
+            اختار صنفك المفضل من تشكيلة إيفاچ المختارة بعناية. كل صنف محضّر باحترافية ومكوّنات فاخرة.
           </p>
         </div>
       </section>
