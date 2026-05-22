@@ -166,7 +166,7 @@ function OrderPage() {
             </button>
 
             <a
-              href={`https://wa.me/201000123456?text=${waMessage}`}
+              href={`https://wa.me/201013291073?text=${waMessage}`}
               target="_blank"
               rel="noreferrer"
               className="w-full inline-flex items-center justify-center gap-2 rounded-xl py-3 font-bold bg-[#25D366] text-white hover:opacity-90 transition"
