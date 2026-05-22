@@ -18,10 +18,9 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   const info = [
-    { Icon: MapPin, label: "العنوان", value: "٢٥ شارع التحرير، القاهرة، مصر" },
-    { Icon: Phone, label: "تليفون", value: "01000 123 456" },
+    { Icon: Phone, label: "تليفون", value: "01013291073" },
     { Icon: Mail, label: "إيميل", value: "hello@efaj.cafe" },
-    { Icon: Clock, label: "ساعات العمل", value: "يوميًا من 8 صباحًا حتى 2 صباحًا" },
+    { Icon: Clock, label: "ساعات العمل", value: "يوميًا من 10 صباحًا حتى 12 منتصف الليل" },
   ];
 
   return (
