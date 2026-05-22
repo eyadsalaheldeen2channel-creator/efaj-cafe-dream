@@ -38,9 +38,10 @@ function ContactPage() {
       </section>
 
       <section className="pb-16">
-        <div className="max-w-7xl mx-auto px-5 grid lg:grid-cols-2 gap-8 items-start">
+        <div className="max-w-3xl mx-auto px-5 grid gap-8 items-start">
           {/* Info + form */}
           <div className="space-y-6">
+
             <div className="grid sm:grid-cols-2 gap-4">
               {info.map(({ Icon, label, value }, i) => (
                 <div key={label} className="glass rounded-2xl p-5 hover-lift animate-fade-up" style={{ animationDelay: `${i * 0.08}s` }}>
