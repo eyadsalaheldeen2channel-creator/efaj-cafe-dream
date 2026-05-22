@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Coffee, Instagram, Facebook, Twitter, MapPin, Phone, Mail } from "lucide-react";
+import { Coffee, Instagram, Facebook, Twitter, Phone, Mail, Clock } from "lucide-react";
 
 export function Footer() {
   return (
@@ -46,8 +46,8 @@ export function Footer() {
         <div>
           <h4 className="text-gold font-bold mb-4">تواصل</h4>
           <ul className="space-y-3 text-muted-foreground text-sm">
-            <li className="flex items-center gap-2"><MapPin className="size-4 text-gold" /> القاهرة، مصر</li>
-            <li className="flex items-center gap-2"><Phone className="size-4 text-gold" /> 01000 123 456</li>
+            <li className="flex items-center gap-2"><Phone className="size-4 text-gold" /> 01013291073</li>
+            <li className="flex items-center gap-2"><Clock className="size-4 text-gold" /> يوميًا 10ص – 12م</li>
             <li className="flex items-center gap-2"><Mail className="size-4 text-gold" /> hello@efaj.cafe</li>
           </ul>
         </div>
