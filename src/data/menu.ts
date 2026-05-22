@@ -5,7 +5,7 @@ import itemCoffee from "@/assets/item-coffee.jpg";
 import itemNescafe from "@/assets/item-nescafe.jpg";
 import itemCake from "@/assets/item-cake.jpg";
 import itemCookieMug from "@/assets/item-cookie-mug.jpg";
-import itemPizza from "@/assets/item-pizza.jpg";
+
 import itemToast from "@/assets/item-toast.jpg";
 
 export type Product = {
