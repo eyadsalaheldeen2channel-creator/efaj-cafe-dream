@@ -82,29 +82,6 @@ function ContactPage() {
             </div>
           </div>
 
-          {/* Map */}
-          <div className="lg:sticky lg:top-28 space-y-4">
-            <div className="glass-strong rounded-3xl overflow-hidden shadow-gold">
-              <div className="aspect-[4/5] relative">
-                <iframe
-                  title="EFAJ Café Location"
-                  src="https://www.google.com/maps?q=Cairo,Egypt&output=embed"
-                  className="w-full h-full grayscale-[40%] contrast-110"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 pointer-events-none ring-1 ring-inset ring-gold/20 rounded-3xl" />
-              </div>
-            </div>
-            <div className="glass rounded-2xl p-5 flex items-center gap-4">
-              <div className="size-12 rounded-xl bg-gradient-gold grid place-items-center shadow-gold shrink-0">
-                <MapPin className="size-6 text-primary-foreground" />
-              </div>
-              <div>
-                <div className="font-bold">فرعنا الرئيسي</div>
-                <div className="text-sm text-muted-foreground">٢٥ شارع التحرير، وسط البلد، القاهرة</div>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
     </>
