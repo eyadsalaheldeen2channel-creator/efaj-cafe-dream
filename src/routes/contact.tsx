@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { MapPin, Phone, Mail, Clock, Instagram, Facebook, Twitter, MessageCircle } from "lucide-react";
+import { Phone, Mail, Clock, Instagram, Facebook, Twitter, MessageCircle } from "lucide-react";
 import { Layout } from "@/components/Layout";
 
 export const Route = createFileRoute("/contact")({
