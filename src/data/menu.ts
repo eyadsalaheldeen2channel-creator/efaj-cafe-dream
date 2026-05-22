@@ -35,7 +35,6 @@ export const products: Product[] = [
   // ============ أكل خفيف ============
   { id: "cake",       name: "كيكة",           desc: "شريحة كيكة طازة كل يوم",               price: 10, image: itemCake,      category: "snacks" },
   { id: "cookie-mug", name: "كوكيز مج",       desc: "كوكيز شوكولاتة في مج سخن",             price: 10, image: itemCookieMug, category: "snacks" },
-  { id: "pizza",      name: "بيتزا مايكروويف", desc: "بيتزا صغيرة سخنة على الطلب",          price: 10, image: itemPizza,     category: "snacks" },
-  { id: "toast-1",    name: "توست (واحد)",    desc: "توست محمّص بالجبنة",                   price: 5,  image: itemToast,     category: "snacks" },
-  { id: "toast-2",    name: "توست (اتنين)",   desc: "اتنين توست بالجبنة",                   price: 10, image: itemToast,     category: "snacks" },
+  { id: "toast-1",    name: "واحد توست",      desc: "توست محمّص بالجبنة",                   price: 5,  image: itemToast,     category: "snacks" },
+  { id: "toast-2",    name: "اتنين توست",     desc: "اتنين توست بالجبنة",                   price: 10, image: itemToast,     category: "snacks" },
 ];
