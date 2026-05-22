@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Coffee, Instagram, Facebook, Twitter, MapPin, Phone, Mail } from "lucide-react";
+import { Coffee, Instagram, Facebook, Twitter, Phone, Mail, Clock } from "lucide-react";
 
 export function Footer() {
   return (
