@@ -6,7 +6,7 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "تواصل معنا — EFAJ Café" },
-      { name: "description", content: "العنوان، الهاتف، البريد ومواعيد العمل لكافيه إفجاج." },
+      { name: "description", content: "العنوان، الهاتف، البريد ومواعيد العمل لكافيه إيفاچ." },
     ],
   }),
   component: () => (

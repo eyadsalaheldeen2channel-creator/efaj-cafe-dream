@@ -8,8 +8,8 @@ import interiorImg from "@/assets/cafe-interior.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "EFAJ Café — كافيه إفجاج | الرئيسية" },
-      { name: "description", content: "اكتشف تجربة قهوة فاخرة في إفجاج كافيه — حبوب مختارة، حلويات يدوية وأجواء سينمائية." },
+      { title: "EFAJ Café — كافيه إيفاچ | الرئيسية" },
+      { name: "description", content: "اكتشف تجربة قهوة فاخرة في إيفاچ كافيه — حبوب مختارة، حلويات يدوية وأجواء سينمائية." },
     ],
   }),
   component: () => (
@@ -47,7 +47,7 @@ function HomePage() {
             </div>
             <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-extrabold leading-[1.05]">
               <span className="text-foreground">قهوة</span>{" "}
-              <span className="text-gradient-gold">إفجاج</span>
+              <span className="text-gradient-gold">إيفاچ</span>
               <br />
               <span className="text-foreground/90 text-4xl md:text-5xl lg:text-6xl">
                 تجربة فوق الوصف
@@ -138,7 +138,7 @@ function HomePage() {
             <div>
               <div className="text-gold text-sm font-bold tracking-widest mb-2">⸺ المشاريب المميزة</div>
               <h2 className="text-4xl md:text-5xl font-extrabold">
-                <span className="text-gradient-gold">توقيع</span> إفجاج
+                <span className="text-gradient-gold">توقيع</span> إيفاچ
               </h2>
             </div>
             <Link to="/menu" className="btn-outline-gold rounded-xl px-5 py-2.5 text-sm font-bold inline-flex items-center gap-2">
@@ -224,13 +224,13 @@ function HomePage() {
             </div>
           </div>
           <div className="space-y-6">
-            <div className="text-gold text-sm font-bold tracking-widest">⸺ عن إفجاج</div>
+            <div className="text-gold text-sm font-bold tracking-widest">⸺ عن إيفاچ</div>
             <h2 className="text-4xl md:text-5xl font-extrabold leading-tight">
               مش بس كافيه..<br />
               <span className="text-gradient-gold">حالة</span>
             </h2>
             <p className="text-muted-foreground leading-loose text-lg">
-              في إفجاج، إحنا بنؤمن إن فنجان القهوة هو لحظة. لحظة بتجمعك بنفسك أو بحبايبك. كل تفصيلة عندنا — من اختيار الحبوب، للتحميص، للتقديم — مصممة عشان نديك لحظة لا تتنسى.
+              في إيفاچ، إحنا بنؤمن إن فنجان القهوة هو لحظة. لحظة بتجمعك بنفسك أو بحبايبك. كل تفصيلة عندنا — من اختيار الحبوب، للتحميص، للتقديم — مصممة عشان نديك لحظة لا تتنسى.
             </p>
             <div className="grid grid-cols-2 gap-4">
               {[
@@ -255,7 +255,7 @@ function HomePage() {
           <div className="text-center mb-14">
             <div className="text-gold text-sm font-bold tracking-widest mb-2">⸺ آراء عملاءنا</div>
             <h2 className="text-4xl md:text-5xl font-extrabold">
-              قالوا عن <span className="text-gradient-gold">إفجاج</span>
+              قالوا عن <span className="text-gradient-gold">إيفاچ</span>
             </h2>
           </div>
           <div className="grid md:grid-cols-3 gap-6">

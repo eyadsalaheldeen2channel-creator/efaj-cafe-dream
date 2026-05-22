@@ -10,7 +10,7 @@ export const Route = createFileRoute("/order")({
   head: () => ({
     meta: [
       { title: "اطلب دلوقتي — EFAJ Café" },
-      { name: "description", content: "اطلب قهوتك المفضلة من إفجاج: توصيل، استلام من الفرع، أو واتساب." },
+      { name: "description", content: "اطلب قهوتك المفضلة من إيفاچ: توصيل، استلام من الفرع، أو واتساب." },
     ],
   }),
   component: () => (

@@ -17,7 +17,7 @@ export function Footer() {
             </div>
           </div>
           <p className="mt-5 text-muted-foreground max-w-md leading-relaxed">
-            إفجاج كافيه — تجربة قهوة فاخرة في قلب القاهرة. حبوب مختارة بعناية، حلويات مصنوعة يدوياً، وأجواء سينمائية تستحق الزيارة.
+            إيفاچ كافيه — تجربة قهوة فاخرة في قلب القاهرة. حبوب مختارة بعناية، حلويات مصنوعة يدوياً، وأجواء سينمائية تستحق الزيارة.
           </p>
           <div className="mt-6 flex gap-3">
             {[Instagram, Facebook, Twitter].map((Icon, i) => (
