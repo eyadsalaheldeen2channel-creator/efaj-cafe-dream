@@ -5,20 +5,22 @@ import itemCoffee from "@/assets/item-coffee.jpg";
 import itemNescafe from "@/assets/item-nescafe.jpg";
 import itemCake from "@/assets/item-cake.jpg";
 import itemCookieMug from "@/assets/item-cookie-mug.jpg";
-
 import itemToast from "@/assets/item-toast.jpg";
+import itemOfferBox from "@/assets/item-offer-box.jpg";
 
 export type Product = {
   id: string;
   name: string;
   desc: string;
   price: number;
+  oldPrice?: number;
   image: string;
   category: string;
 };
 
 // 👇 الفئات (categories)
 export const categories = [
+  { id: "offers", name: "العروض" },
   { id: "drinks", name: "مشروبات" },
   { id: "snacks", name: "أكل خفيف" },
 ] as const;
