@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Minus, Plus, Trash2, ShoppingBag, Truck, Store, MessageCircle } from "lucide-react";
+import { Minus, Plus, Trash2, ShoppingBag, Truck, Store, MessageCircle, Tag, Check } from "lucide-react";
 import { toast } from "sonner";
 import { Layout } from "@/components/Layout";
 import { products } from "@/data/menu";
@@ -25,9 +25,23 @@ const featured = products.slice(0, 8);
 function OrderPage() {
   const { items, subtotal, add, sub, remove, clear } = useCart();
   const [mode, setMode] = useState<"delivery" | "pickup">("delivery");
+  const [promoInput, setPromoInput] = useState("");
+  const [promo, setPromo] = useState<{ code: string; percent: number } | null>(null);
 
   const delivery = mode === "delivery" ? 1 : 0;
-  const total = useMemo(() => subtotal + delivery, [subtotal, delivery]);
+  const discount = useMemo(() => (promo ? Math.round(subtotal * promo.percent) / 1 : 0), [promo, subtotal]);
+  const total = useMemo(() => Math.max(0, subtotal - discount) + delivery, [subtotal, discount, delivery]);
+
+  const applyPromo = () => {
+    const code = promoInput.trim().toUpperCase();
+    const codes: Record<string, number> = { EFAJ25: 0.25, EFAJ10: 0.10 };
+    if (codes[code]) {
+      setPromo({ code, percent: codes[code] });
+      toast.success(`تم تفعيل خصم ${codes[code] * 100}%`);
+    } else {
+      toast.error("كود الخصم غير صحيح");
+    }
+  };
 
   const onAdd = (id: string, name: string) => {
     add(id);
@@ -143,11 +157,55 @@ function OrderPage() {
               ))}
             </div>
 
+            {/* Promo code */}
+            <div className="space-y-2">
+              {!promo ? (
+                <div className="flex gap-2">
+                  <div className="relative flex-1">
+                    <Tag className="size-4 text-gold absolute right-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={promoInput}
+                      onChange={(e) => setPromoInput(e.target.value)}
+                      placeholder="كود الخصم"
+                      className="w-full glass rounded-xl py-2.5 pr-10 pl-3 text-sm bg-transparent outline-none focus:ring-2 focus:ring-gold/50"
+                    />
+                  </div>
+                  <button
+                    onClick={applyPromo}
+                    disabled={!promoInput.trim()}
+                    className="btn-outline-gold rounded-xl px-4 text-sm font-bold disabled:opacity-50"
+                  >
+                    تفعيل
+                  </button>
+                </div>
+              ) : (
+                <div className="flex items-center justify-between glass rounded-xl px-3 py-2.5">
+                  <div className="flex items-center gap-2 text-sm">
+                    <Check className="size-4 text-gold" />
+                    <span className="font-bold">{promo.code}</span>
+                    <span className="text-muted-foreground">— خصم {promo.percent * 100}%</span>
+                  </div>
+                  <button
+                    onClick={() => { setPromo(null); setPromoInput(""); }}
+                    className="text-muted-foreground hover:text-destructive text-xs"
+                  >
+                    إلغاء
+                  </button>
+                </div>
+              )}
+            </div>
+
             {/* Totals */}
             <div className="border-t border-border/50 pt-4 space-y-2 text-sm">
               <div className="flex justify-between text-muted-foreground">
                 <span>المجموع</span><span>{subtotal} ج.م</span>
               </div>
+              {promo && (
+                <div className="flex justify-between text-gold">
+                  <span>الخصم</span><span>-{discount} ج.م</span>
+                </div>
+              )}
               <div className="flex justify-between text-muted-foreground">
                 <span>التوصيل</span><span>{delivery} ج.م</span>
               </div>
