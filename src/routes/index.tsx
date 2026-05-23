@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Coffee, Star, Clock, Award, ChevronLeft, Flame, Quote } from "lucide-react";
+import { Coffee, Clock, Award, ChevronLeft, Flame } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { products } from "@/data/menu";
 import heroImg from "@/assets/hero-cafe.jpg";
@@ -225,10 +225,6 @@ function HomePage() {
           </div>
           <div className="space-y-6">
             <div className="text-gold text-sm font-bold tracking-widest">⸺ عن إيفاچ</div>
-            <h2 className="text-4xl md:text-5xl font-extrabold leading-tight">
-              مش بس كافيه..<br />
-              <span className="text-gradient-gold">حالة</span>
-            </h2>
             <p className="text-muted-foreground leading-loose text-lg">
               في إيفاچ، إحنا بنؤمن إن فنجان القهوة هو لحظة. لحظة بتجمعك بنفسك أو بحبايبك. كل تفصيلة عندنا — من اختيار الحبوب، للتحميص، للتقديم — مصممة عشان نديك لحظة لا تتنسى.
             </p>
@@ -249,40 +245,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <section className="py-24 relative">
-        <div className="max-w-7xl mx-auto px-5">
-          <div className="text-center mb-14">
-            <div className="text-gold text-sm font-bold tracking-widest mb-2">⸺ آراء عملاءنا</div>
-            <h2 className="text-4xl md:text-5xl font-extrabold">
-              قالوا عن <span className="text-gradient-gold">إيفاچ</span>
-            </h2>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              { name: "أحمد محمود", role: "زبون دائم", text: "أحسن كافيه دخلته في حياتي. الجو رهيب والقهوة لذيذة جداً والخدمة فوق الممتازة." },
-              { name: "نور حسن", role: "Food Blogger", text: "التيراميسو بتاعهم حاجة من تاني. لازم تجرّبه! والمكان مصمم بذوق عالي جداً." },
-              { name: "محمد علي", role: "صاحب عمل", text: "بقعد أشتغل من هناك كل يوم. الإنترنت سريع، القهوة ممتازة والموظفين محترمين جداً." },
-            ].map((t, i) => (
-              <div key={t.name} className="glass rounded-3xl p-8 hover-lift animate-fade-up" style={{ animationDelay: `${i * 0.15}s` }}>
-                <Quote className="size-10 text-gold mb-4" />
-                <p className="text-foreground/90 leading-relaxed mb-6">{t.text}</p>
-                <div className="flex items-center justify-between border-t border-border/50 pt-4">
-                  <div>
-                    <div className="font-bold">{t.name}</div>
-                    <div className="text-xs text-muted-foreground">{t.role}</div>
-                  </div>
-                  <div className="flex gap-1">
-                    {Array.from({ length: 5 }).map((_, k) => (
-                      <Star key={k} className="size-4 fill-gold text-gold" />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* SPECIAL OFFER */}
       <section className="py-20">

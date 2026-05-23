@@ -3,7 +3,7 @@ import itemTeaMilk from "@/assets/item-tea-milk.jpg";
 import itemTeaMint from "@/assets/item-tea-mint.jpg";
 import itemCoffee from "@/assets/item-coffee.jpg";
 import itemNescafe from "@/assets/item-nescafe.jpg";
-import itemCake from "@/assets/item-cake.jpg";
+import itemCake from "@/assets/item-mug-cake.jpg";
 import itemCookieMug from "@/assets/item-cookie-mug.jpg";
 import itemToast from "@/assets/item-toast.jpg";
 import offerAldeeq from "@/assets/offer-aldeeq.jpg";
@@ -42,7 +42,7 @@ export const products: Product[] = [
   { id: "nescafe",    name: "نسكافيه",        desc: "نسكافيه كلاسيك سخن",                   price: 10, image: itemNescafe,   category: "drinks" },
 
   // ============ أكل خفيف ============
-  { id: "cake",       name: "كيكة",           desc: "شريحة كيكة طازة كل يوم",               price: 10, image: itemCake,      category: "snacks" },
+  { id: "cake",       name: "كيكة المج",      desc: "كيكة مج طازة بالشوكولاتة",             price: 10, image: itemCake,      category: "snacks" },
   { id: "cookie-mug", name: "كوكيز مج",       desc: "كوكيز شوكولاتة في مج سخن",             price: 10, image: itemCookieMug, category: "snacks" },
   { id: "toast-1",    name: "واحد توست",      desc: "توست محمّص بالجبنة",                   price: 5,  image: itemToast,     category: "snacks" },
   { id: "toast-2",    name: "اتنين توست",     desc: "اتنين توست بالجبنة",                   price: 10, image: itemToast,     category: "snacks" },
