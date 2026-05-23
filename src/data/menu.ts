@@ -6,7 +6,9 @@ import itemNescafe from "@/assets/item-nescafe.jpg";
 import itemCake from "@/assets/item-cake.jpg";
 import itemCookieMug from "@/assets/item-cookie-mug.jpg";
 import itemToast from "@/assets/item-toast.jpg";
-import itemOfferBox from "@/assets/item-offer-box.jpg";
+import offerAldeeq from "@/assets/offer-aldeeq.jpg";
+import offerFamily from "@/assets/offer-family.jpg";
+import offerTwins from "@/assets/offer-twins.jpg";
 
 export type Product = {
   id: string;
@@ -28,8 +30,9 @@ export const categories = [
 // 👇 المنتجات
 export const products: Product[] = [
   // ============ العروض ============
-  { id: "offer-aldeeq",  name: "بوكس عالديق",   desc: "كيكة مج خفيفة + شاي (عادي أو بلبن أو بنعناع)", price: 10, oldPrice: 15, image: itemOfferBox, category: "offers" },
-  { id: "offer-family",  name: "بوكس العيلة",   desc: "كيكة مج خفيفة + شاي (عادي أو بلبن أو بنعناع)", price: 10, oldPrice: 15, image: itemOfferBox, category: "offers" },
+  { id: "offer-aldeeq", name: "بوكس عالديق", desc: "كيكة مج خفيفة + شاي (عادي أو بلبن أو بنعناع)", price: 10, oldPrice: 15, image: offerAldeeq, category: "offers" },
+  { id: "offer-family", name: "بوكس العيلة", desc: "4 شاي (بلبن أو نعناع) + اتنين توست + 2 كيكة مج",  price: 40, oldPrice: 50, image: offerFamily, category: "offers" },
+  { id: "offer-twins",  name: "بوكس Twins",  desc: "2 شاي + 2 كوكيز مج + 2 كيكة مج",                  price: 40, oldPrice: 48, image: offerTwins,  category: "offers" },
 
   // ============ مشروبات ============
   { id: "tea",        name: "شاي",            desc: "شاي أحمر مظبوط على مزاجك",            price: 5,  image: itemTea,       category: "drinks" },
