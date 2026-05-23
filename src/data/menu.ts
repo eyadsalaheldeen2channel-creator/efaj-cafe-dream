@@ -5,26 +5,32 @@ import itemCoffee from "@/assets/item-coffee.jpg";
 import itemNescafe from "@/assets/item-nescafe.jpg";
 import itemCake from "@/assets/item-cake.jpg";
 import itemCookieMug from "@/assets/item-cookie-mug.jpg";
-
 import itemToast from "@/assets/item-toast.jpg";
+import itemOfferBox from "@/assets/item-offer-box.jpg";
 
 export type Product = {
   id: string;
   name: string;
   desc: string;
   price: number;
+  oldPrice?: number;
   image: string;
   category: string;
 };
 
 // 👇 الفئات (categories)
 export const categories = [
+  { id: "offers", name: "العروض" },
   { id: "drinks", name: "مشروبات" },
   { id: "snacks", name: "أكل خفيف" },
 ] as const;
 
 // 👇 المنتجات
 export const products: Product[] = [
+  // ============ العروض ============
+  { id: "offer-aldeeq",  name: "بوكس عالديق",   desc: "كيكة مج خفيفة + شاي (عادي أو بلبن أو بنعناع)", price: 10, oldPrice: 15, image: itemOfferBox, category: "offers" },
+  { id: "offer-family",  name: "بوكس العيلة",   desc: "كيكة مج خفيفة + شاي (عادي أو بلبن أو بنعناع)", price: 10, oldPrice: 15, image: itemOfferBox, category: "offers" },
+
   // ============ مشروبات ============
   { id: "tea",        name: "شاي",            desc: "شاي أحمر مظبوط على مزاجك",            price: 5,  image: itemTea,       category: "drinks" },
   { id: "tea-milk",   name: "شاي بلبن",       desc: "شاي دافي مع لبن طازج",                price: 5,  image: itemTeaMilk,   category: "drinks" },

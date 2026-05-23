@@ -21,7 +21,7 @@ export const Route = createFileRoute("/menu")({
 });
 
 function MenuPage() {
-  const [active, setActive] = useState<string>("drinks");
+  const [active, setActive] = useState<string>("offers");
   const filtered = products.filter((p) => p.category === active);
   const { add, count, subtotal } = useCart();
 
@@ -112,11 +112,19 @@ function MenuPage() {
                   <div className="absolute top-4 right-4 glass-strong rounded-full px-3 py-1 text-xs font-bold text-gold">
                     {categories.find((c) => c.id === p.category)?.name}
                   </div>
+                  {p.oldPrice && (
+                    <div className="absolute top-4 left-4 bg-ember text-white rounded-full px-3 py-1 text-xs font-extrabold shadow-lg">
+                      وفّر {p.oldPrice - p.price} ج.م
+                    </div>
+                  )}
                 </div>
                 <div className="p-6 space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="text-xl font-extrabold leading-tight">{p.name}</h3>
-                    <div className="text-gold font-extrabold text-xl whitespace-nowrap">
+                    <div className="text-gold font-extrabold text-xl whitespace-nowrap flex items-center gap-2">
+                      {p.oldPrice && (
+                        <span className="text-muted-foreground text-sm line-through font-normal">{p.oldPrice}</span>
+                      )}
                       {p.price} <span className="text-xs text-muted-foreground font-normal">ج.م</span>
                     </div>
                   </div>
