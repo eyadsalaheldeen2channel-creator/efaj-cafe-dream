@@ -27,6 +27,10 @@ export const categories = [
 
 // 👇 المنتجات
 export const products: Product[] = [
+  // ============ العروض ============
+  { id: "offer-aldeeq",  name: "بوكس عالديق",   desc: "كيكة مج خفيفة + شاي (عادي أو بلبن أو بنعناع)", price: 10, oldPrice: 15, image: itemOfferBox, category: "offers" },
+  { id: "offer-family",  name: "بوكس العيلة",   desc: "كيكة مج خفيفة + شاي (عادي أو بلبن أو بنعناع)", price: 10, oldPrice: 15, image: itemOfferBox, category: "offers" },
+
   // ============ مشروبات ============
   { id: "tea",        name: "شاي",            desc: "شاي أحمر مظبوط على مزاجك",            price: 5,  image: itemTea,       category: "drinks" },
   { id: "tea-milk",   name: "شاي بلبن",       desc: "شاي دافي مع لبن طازج",                price: 5,  image: itemTeaMilk,   category: "drinks" },
