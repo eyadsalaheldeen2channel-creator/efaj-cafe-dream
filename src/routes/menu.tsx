@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Plus, ShoppingBag } from "lucide-react";
+import { Plus, ShoppingBag, X } from "lucide-react";
 import { toast } from "sonner";
 import { Layout } from "@/components/Layout";
-import { categories, products } from "@/data/menu";
+import { categories, products, TEA_OPTIONS, type Product } from "@/data/menu";
 import { useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/menu")({
@@ -23,12 +23,31 @@ export const Route = createFileRoute("/menu")({
 function MenuPage() {
   const [active, setActive] = useState<string>("offers");
   const filtered = products.filter((p) => p.category === active);
-  const { add, count, subtotal } = useCart();
+  const { add, addWithTeas, count, subtotal } = useCart();
+  const [picker, setPicker] = useState<Product | null>(null);
+  const [picks, setPicks] = useState<string[]>([]);
 
-  const onAdd = (id: string, name: string) => {
-    add(id);
-    toast.success(`تم إضافة ${name} للسلة`, { duration: 1800 });
+  const openPicker = (p: Product) => {
+    setPicks(Array.from({ length: p.teaCount ?? 0 }, () => TEA_OPTIONS[0]));
+    setPicker(p);
   };
+
+  const confirmPicker = () => {
+    if (!picker) return;
+    addWithTeas(picker.id, picks);
+    toast.success(`تم إضافة ${picker.name} للسلة`, { duration: 1800 });
+    setPicker(null);
+  };
+
+  const onAdd = (p: Product) => {
+    if (p.teaCount && p.teaCount > 0) {
+      openPicker(p);
+      return;
+    }
+    add(p.id);
+    toast.success(`تم إضافة ${p.name} للسلة`, { duration: 1800 });
+  };
+
 
   return (
     <>
