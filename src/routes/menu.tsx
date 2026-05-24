@@ -149,7 +149,7 @@ function MenuPage() {
                   </div>
                   <p className="text-muted-foreground leading-relaxed text-xl">{p.desc}</p>
                   <button
-                    onClick={() => onAdd(p.id, p.name)}
+                    onClick={() => onAdd(p)}
                     className="w-full btn-outline-gold rounded-xl py-2.5 text-sm font-bold inline-flex items-center justify-center gap-2 group-hover:btn-gold transition-all"
                   >
                     <Plus className="size-4" />
