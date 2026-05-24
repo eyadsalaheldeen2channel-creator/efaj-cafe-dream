@@ -161,6 +161,63 @@ function MenuPage() {
           </div>
         </div>
       </section>
+
+      {/* Tea picker dialog */}
+      {picker && (
+        <div
+          className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm grid place-items-center px-5 animate-fade-up"
+          onClick={() => setPicker(null)}
+        >
+          <div
+            className="glass-strong rounded-3xl p-6 w-full max-w-md shadow-gold space-y-5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <div className="text-gold text-xs font-bold tracking-widest">⸺ اختار نوع الشاي</div>
+                <h3 className="text-2xl font-extrabold mt-1">{picker.name}</h3>
+              </div>
+              <button
+                onClick={() => setPicker(null)}
+                className="size-9 grid place-items-center rounded-lg hover:bg-secondary/50 text-muted-foreground"
+                aria-label="close"
+              >
+                <X className="size-5" />
+              </button>
+            </div>
+
+            <div className="space-y-3 max-h-72 overflow-auto pr-1">
+              {picks.map((sel, idx) => (
+                <div key={idx} className="space-y-2">
+                  <div className="text-sm font-bold text-muted-foreground">شاي #{idx + 1}</div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {TEA_OPTIONS.map((opt) => (
+                      <button
+                        key={opt}
+                        onClick={() =>
+                          setPicks((arr) => arr.map((v, i) => (i === idx ? opt : v)))
+                        }
+                        className={`py-2.5 rounded-xl text-sm font-bold transition-all ${
+                          sel === opt ? "btn-gold shadow-gold" : "glass text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        {opt}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <button
+              onClick={confirmPicker}
+              className="w-full btn-gold rounded-xl py-3.5 font-extrabold"
+            >
+              أضف للسلة
+            </button>
+          </div>
+        </div>
+      )}
     </>
   );
 }
