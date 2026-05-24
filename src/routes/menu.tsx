@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Plus, ShoppingBag } from "lucide-react";
+import { Plus, ShoppingBag, X } from "lucide-react";
 import { toast } from "sonner";
 import { Layout } from "@/components/Layout";
-import { categories, products } from "@/data/menu";
+import { categories, products, TEA_OPTIONS, type Product } from "@/data/menu";
 import { useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/menu")({
@@ -23,12 +23,31 @@ export const Route = createFileRoute("/menu")({
 function MenuPage() {
   const [active, setActive] = useState<string>("offers");
   const filtered = products.filter((p) => p.category === active);
-  const { add, count, subtotal } = useCart();
+  const { add, addWithTeas, count, subtotal } = useCart();
+  const [picker, setPicker] = useState<Product | null>(null);
+  const [picks, setPicks] = useState<string[]>([]);
 
-  const onAdd = (id: string, name: string) => {
-    add(id);
-    toast.success(`تم إضافة ${name} للسلة`, { duration: 1800 });
+  const openPicker = (p: Product) => {
+    setPicks(Array.from({ length: p.teaCount ?? 0 }, () => TEA_OPTIONS[0]));
+    setPicker(p);
   };
+
+  const confirmPicker = () => {
+    if (!picker) return;
+    addWithTeas(picker.id, picks);
+    toast.success(`تم إضافة ${picker.name} للسلة`, { duration: 1800 });
+    setPicker(null);
+  };
+
+  const onAdd = (p: Product) => {
+    if (p.teaCount && p.teaCount > 0) {
+      openPicker(p);
+      return;
+    }
+    add(p.id);
+    toast.success(`تم إضافة ${p.name} للسلة`, { duration: 1800 });
+  };
+
 
   return (
     <>
@@ -130,7 +149,7 @@ function MenuPage() {
                   </div>
                   <p className="text-muted-foreground leading-relaxed text-xl">{p.desc}</p>
                   <button
-                    onClick={() => onAdd(p.id, p.name)}
+                    onClick={() => onAdd(p)}
                     className="w-full btn-outline-gold rounded-xl py-2.5 text-sm font-bold inline-flex items-center justify-center gap-2 group-hover:btn-gold transition-all"
                   >
                     <Plus className="size-4" />
@@ -142,6 +161,63 @@ function MenuPage() {
           </div>
         </div>
       </section>
+
+      {/* Tea picker dialog */}
+      {picker && (
+        <div
+          className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm grid place-items-center px-5 animate-fade-up"
+          onClick={() => setPicker(null)}
+        >
+          <div
+            className="glass-strong rounded-3xl p-6 w-full max-w-md shadow-gold space-y-5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <div className="text-gold text-xs font-bold tracking-widest">⸺ اختار نوع الشاي</div>
+                <h3 className="text-2xl font-extrabold mt-1">{picker.name}</h3>
+              </div>
+              <button
+                onClick={() => setPicker(null)}
+                className="size-9 grid place-items-center rounded-lg hover:bg-secondary/50 text-muted-foreground"
+                aria-label="close"
+              >
+                <X className="size-5" />
+              </button>
+            </div>
+
+            <div className="space-y-3 max-h-72 overflow-auto pr-1">
+              {picks.map((sel, idx) => (
+                <div key={idx} className="space-y-2">
+                  <div className="text-sm font-bold text-muted-foreground">شاي #{idx + 1}</div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {TEA_OPTIONS.map((opt) => (
+                      <button
+                        key={opt}
+                        onClick={() =>
+                          setPicks((arr) => arr.map((v, i) => (i === idx ? opt : v)))
+                        }
+                        className={`py-2.5 rounded-xl text-sm font-bold transition-all ${
+                          sel === opt ? "btn-gold shadow-gold" : "glass text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        {opt}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <button
+              onClick={confirmPicker}
+              className="w-full btn-gold rounded-xl py-3.5 font-extrabold"
+            >
+              أضف للسلة
+            </button>
+          </div>
+        </div>
+      )}
     </>
   );
 }
