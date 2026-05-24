@@ -148,7 +148,7 @@ function OrderPage() {
                       <div className="mt-1 flex flex-wrap gap-1">
                         {teas.map((unit, i) => (
                           <span key={i} className="text-[10px] glass rounded-full px-2 py-0.5 text-muted-foreground">
-                            شاي {i + 1}: {unit.join(" / ")}
+                            {teas.length > 1 ? `بوكس ${i + 1}: ` : "الشاي: "}{unit.join(" / ")}
                           </span>
                         ))}
                       </div>
