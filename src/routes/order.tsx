@@ -137,20 +137,29 @@ function OrderPage() {
                   السلة فاضية — ابدأ بإضافة منتجاتك المفضلة
                 </div>
               )}
-              {items.map(({ p, qty }) => (
-                <div key={p.id} className="flex items-center gap-3 glass rounded-xl p-3">
+              {items.map(({ p, qty, teas }) => (
+                <div key={p.id} className="flex items-start gap-3 glass rounded-xl p-3">
                   <img src={p.image} alt={p.name} loading="lazy" width={60} height={60}
                     className="size-14 rounded-lg object-cover" />
                   <div className="flex-1 min-w-0">
                     <div className="text-sm font-bold truncate">{p.name}</div>
                     <div className="text-xs text-gold">{p.price * qty} ج.م</div>
+                    {teas && teas.length > 0 && (
+                      <div className="mt-1 flex flex-wrap gap-1">
+                        {teas.map((unit, i) => (
+                          <span key={i} className="text-[10px] glass rounded-full px-2 py-0.5 text-muted-foreground">
+                            شاي {i + 1}: {unit.join(" / ")}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                  <div className="flex items-center gap-1 glass rounded-lg p-1">
+                  <div className="flex items-center gap-1 glass rounded-lg p-1 self-center">
                     <button onClick={() => sub(p.id)} className="size-7 grid place-items-center hover:text-gold"><Minus className="size-3" /></button>
                     <span className="w-6 text-center text-sm font-bold">{qty}</span>
                     <button onClick={() => add(p.id)} className="size-7 grid place-items-center hover:text-gold"><Plus className="size-3" /></button>
                   </div>
-                  <button onClick={() => remove(p.id)} className="text-muted-foreground hover:text-destructive">
+                  <button onClick={() => remove(p.id)} className="text-muted-foreground hover:text-destructive self-center">
                     <Trash2 className="size-4" />
                   </button>
                 </div>
