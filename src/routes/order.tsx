@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Minus, Plus, Trash2, ShoppingBag, Truck, Store, MessageCircle, Tag, Check } from "lucide-react";
 import { toast } from "sonner";
 import { Layout } from "@/components/Layout";
@@ -27,16 +27,31 @@ function OrderPage() {
   const [mode, setMode] = useState<"delivery" | "pickup">("delivery");
   const [promoInput, setPromoInput] = useState("");
   const [promo, setPromo] = useState<{ code: string; percent: number } | null>(null);
+  const [promoUsed, setPromoUsed] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (typeof window !== "undefined" && localStorage.getItem("efaj_promo_used") === "1") {
+        setPromoUsed(true);
+      }
+    } catch {}
+  }, []);
 
   const delivery = mode === "delivery" ? 1 : 0;
   const discount = useMemo(() => (promo ? Math.round(subtotal * promo.percent) / 1 : 0), [promo, subtotal]);
   const total = useMemo(() => Math.max(0, subtotal - discount) + delivery, [subtotal, discount, delivery]);
 
   const applyPromo = () => {
+    if (promoUsed) {
+      toast.error("الكود ده اتستخدم قبل كده — مسموح بمرة واحدة بس");
+      return;
+    }
     const code = promoInput.trim().toUpperCase();
     const codes: Record<string, number> = { EFAJ25: 0.25, EFAJ10: 0.10 };
     if (codes[code]) {
       setPromo({ code, percent: codes[code] });
+      setPromoUsed(true);
+      try { localStorage.setItem("efaj_promo_used", "1"); } catch {}
       toast.success(`تم تفعيل خصم ${codes[code] * 100}%`);
     } else {
       toast.error("كود الخصم غير صحيح");
@@ -143,7 +158,8 @@ function OrderPage() {
                     className="size-14 rounded-lg object-cover" />
                   <div className="flex-1 min-w-0">
                     <div className="text-sm font-bold truncate">{p.name}</div>
-                    <div className="text-xs text-gold">{p.price * qty} ج.م</div>
+                    <div className="text-[11px] text-muted-foreground line-clamp-2 mt-0.5">{p.desc}</div>
+                    <div className="text-xs text-gold mt-1">{p.price * qty} ج.م</div>
                     {teas && teas.length > 0 && (
                       <div className="mt-1 flex flex-wrap gap-1">
                         {teas.map((unit, i) => (
@@ -169,25 +185,31 @@ function OrderPage() {
             {/* Promo code */}
             <div className="space-y-2">
               {!promo ? (
-                <div className="flex gap-2">
-                  <div className="relative flex-1">
-                    <Tag className="size-4 text-gold absolute right-3 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="text"
-                      value={promoInput}
-                      onChange={(e) => setPromoInput(e.target.value)}
-                      placeholder="كود الخصم"
-                      className="w-full glass rounded-xl py-2.5 pr-10 pl-3 text-sm bg-transparent outline-none focus:ring-2 focus:ring-gold/50"
-                    />
+                promoUsed ? (
+                  <div className="text-xs text-muted-foreground glass rounded-xl px-3 py-2.5 text-center">
+                    تم استخدام كود الخصم — مسموح بمرة واحدة بس لكل زبون
                   </div>
-                  <button
-                    onClick={applyPromo}
-                    disabled={!promoInput.trim()}
-                    className="btn-outline-gold rounded-xl px-4 text-sm font-bold disabled:opacity-50"
-                  >
-                    تفعيل
-                  </button>
-                </div>
+                ) : (
+                  <div className="flex gap-2">
+                    <div className="relative flex-1">
+                      <Tag className="size-4 text-gold absolute right-3 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        value={promoInput}
+                        onChange={(e) => setPromoInput(e.target.value)}
+                        placeholder="كود الخصم"
+                        className="w-full glass rounded-xl py-2.5 pr-10 pl-3 text-sm bg-transparent outline-none focus:ring-2 focus:ring-gold/50"
+                      />
+                    </div>
+                    <button
+                      onClick={applyPromo}
+                      disabled={!promoInput.trim()}
+                      className="btn-outline-gold rounded-xl px-4 text-sm font-bold disabled:opacity-50"
+                    >
+                      تفعيل
+                    </button>
+                  </div>
+                )
               ) : (
                 <div className="flex items-center justify-between glass rounded-xl px-3 py-2.5">
                   <div className="flex items-center gap-2 text-sm">

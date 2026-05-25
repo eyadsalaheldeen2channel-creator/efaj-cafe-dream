@@ -5,7 +5,8 @@ import itemCoffee from "@/assets/item-coffee.jpg";
 import itemNescafe from "@/assets/item-nescafe.jpg";
 import itemCake from "@/assets/item-mug-cake.jpg";
 import itemCookieMug from "@/assets/item-cookie-mug.jpg";
-import itemToast from "@/assets/item-toast.jpg";
+import itemToast1 from "@/assets/item-toast-1.jpg";
+import itemToast2 from "@/assets/item-toast-2.jpg";
 import offerAldeeq from "@/assets/offer-aldeeq.jpg";
 import offerFamily from "@/assets/offer-family.jpg";
 import offerTwins from "@/assets/offer-twins.jpg";
@@ -48,6 +49,6 @@ export const products: Product[] = [
   // ============ أكل خفيف ============
   { id: "cake",       name: "كيكة المج",      desc: "كيكة مج طازة بالشوكولاتة",             price: 10, image: itemCake,      category: "snacks" },
   { id: "cookie-mug", name: "كوكيز مج",       desc: "كوكيز شوكولاتة في مج سخن",             price: 10, image: itemCookieMug, category: "snacks" },
-  { id: "toast-1",    name: "واحد توست",      desc: "توست محمّص بالجبنة",                   price: 5,  image: itemToast,     category: "snacks" },
-  { id: "toast-2",    name: "اتنين توست",     desc: "اتنين توست بالجبنة",                   price: 10, image: itemToast,     category: "snacks" },
+  { id: "toast-1",    name: "واحد توست",      desc: "بيتزا ميكروويف — توستة مفتوحة بالجبنة المذابة والطماطم والخيار",                   price: 5,  image: itemToast1,     category: "snacks" },
+  { id: "toast-2",    name: "اتنين توست",     desc: "بيتزا ميكروويف — ساندوتش توستتين بالجبنة المذابة والطماطم والخيار",                   price: 10, image: itemToast2,     category: "snacks" },
 ];
