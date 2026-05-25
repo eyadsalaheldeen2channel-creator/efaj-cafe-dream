@@ -28,6 +28,7 @@ function OrderPage() {
   const [promoInput, setPromoInput] = useState("");
   const [promo, setPromo] = useState<{ code: string; percent: number } | null>(null);
   const [promoUsed, setPromoUsed] = useState(false);
+  const [notes, setNotes] = useState("");
 
   useEffect(() => {
     try {
@@ -70,7 +71,7 @@ function OrderPage() {
   };
 
   const waMessage = encodeURIComponent(
-    `طلب جديد من EFAJ:\n${items.map((i) => `• ${i.p.name} × ${i.qty} = ${i.p.price * i.qty} ج.م`).join("\n")}\n\nالإجمالي: ${total} ج.م\nطريقة الاستلام: ${mode === "delivery" ? "توصيل" : "استلام من الفرع"}`
+    `طلب جديد من EFAJ:\n${items.map((i) => `• ${i.p.name} × ${i.qty} = ${i.p.price * i.qty} ج.م`).join("\n")}\n\nالإجمالي: ${total} ج.م\nطريقة الاستلام: ${mode === "delivery" ? "توصيل" : "استلام من الفرع"}${notes.trim() ? `\nملاحظات: ${notes.trim()}` : ""}`
   );
 
   return (
