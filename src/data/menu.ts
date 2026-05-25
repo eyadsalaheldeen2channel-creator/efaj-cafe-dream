@@ -35,7 +35,7 @@ export const categories = [
 export const products: Product[] = [
   // ============ العروض ============
   { id: "offer-aldeeq", name: "بوكس عالديق", desc: "كيكة مج خفيفة + شاي (عادي أو بلبن أو بنعناع)", price: 10, oldPrice: 15, image: offerAldeeq, category: "offers", teaCount: 1 },
-  { id: "offer-family", name: "بوكس العيلة", desc: "4 شاي (عادي أو بلبن أو بنعناع) + اتنين توست + 2 كيكة مج", price: 40, oldPrice: 50, image: offerFamily, category: "offers", teaCount: 4 },
+  { id: "offer-family", name: "بوكس العيلة", desc: "4 شاي (عادي أو بلبن أو بنعناع) + اتنين توست + 2 كيكة مج", price: 45, oldPrice: 50, image: offerFamily, category: "offers", teaCount: 4 },
   { id: "offer-twins",  name: "بوكس Twins",  desc: "2 شاي (عادي أو بلبن أو بنعناع) + 2 كوكيز مج + 2 كيكة مج", price: 40, oldPrice: 48, image: offerTwins,  category: "offers", teaCount: 2 },
 
   // ============ مشروبات ============
