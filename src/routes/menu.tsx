@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Plus, ShoppingBag, X } from "lucide-react";
+import { Plus, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
 import { Layout } from "@/components/Layout";
 import { categories, products, TEA_OPTIONS, type Product } from "@/data/menu";
@@ -24,27 +24,26 @@ function MenuPage() {
   const [active, setActive] = useState<string>("offers");
   const filtered = products.filter((p) => p.category === active);
   const { add, addWithTeas, count, subtotal } = useCart();
-  const [picker, setPicker] = useState<Product | null>(null);
-  const [picks, setPicks] = useState<string[]>([]);
+  const [teaPicks, setTeaPicks] = useState<Record<string, string[]>>({});
 
-  const openPicker = (p: Product) => {
-    setPicks(Array.from({ length: p.teaCount ?? 0 }, () => TEA_OPTIONS[0]));
-    setPicker(p);
-  };
+  const getPicks = (p: Product) =>
+    teaPicks[p.id] ?? Array.from({ length: p.teaCount ?? 0 }, () => TEA_OPTIONS[0] as string);
 
-  const confirmPicker = () => {
-    if (!picker) return;
-    addWithTeas(picker.id, picks);
-    toast.success(`تم إضافة ${picker.name} للسلة`, { duration: 1800 });
-    setPicker(null);
+  const setPick = (id: string, idx: number, opt: string, count: number) => {
+    setTeaPicks((prev) => {
+      const cur = prev[id] ?? Array.from({ length: count }, () => TEA_OPTIONS[0] as string);
+      const next = [...cur];
+      next[idx] = opt;
+      return { ...prev, [id]: next };
+    });
   };
 
   const onAdd = (p: Product) => {
     if (p.teaCount && p.teaCount > 0) {
-      openPicker(p);
-      return;
+      addWithTeas(p.id, getPicks(p));
+    } else {
+      add(p.id);
     }
-    add(p.id);
     toast.success(`تم إضافة ${p.name} للسلة`, { duration: 1800 });
   };
 
@@ -113,7 +112,9 @@ function MenuPage() {
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-5">
           <div key={active} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((p, i) => (
+            {filtered.map((p, i) => {
+              const picks = getPicks(p);
+              return (
               <article
                 key={p.id}
                 className="group glass rounded-3xl overflow-hidden hover-lift animate-fade-up"
@@ -148,6 +149,33 @@ function MenuPage() {
                     </div>
                   </div>
                   <p className="text-muted-foreground leading-relaxed text-xl">{p.desc}</p>
+
+                  {p.teaCount && p.teaCount > 0 && (
+                    <div className="space-y-2 pt-2">
+                      <div className="text-gold text-xs font-bold tracking-widest">⸺ اختار نوع الشاي</div>
+                      {Array.from({ length: p.teaCount }).map((_, idx) => (
+                        <div key={idx} className="space-y-1.5">
+                          <div className="text-sm font-bold text-muted-foreground">شاي {idx + 1}</div>
+                          <div className="grid grid-cols-3 gap-2">
+                            {TEA_OPTIONS.map((opt) => (
+                              <button
+                                key={opt}
+                                onClick={() => setPick(p.id, idx, opt, p.teaCount!)}
+                                className={`py-2 rounded-lg text-xs font-bold transition-all ${
+                                  picks[idx] === opt
+                                    ? "btn-gold shadow-gold"
+                                    : "glass text-muted-foreground hover:text-foreground"
+                                }`}
+                              >
+                                {opt}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
                   <button
                     onClick={() => onAdd(p)}
                     className="w-full btn-outline-gold rounded-xl py-2.5 text-sm font-bold inline-flex items-center justify-center gap-2 group-hover:btn-gold transition-all"
@@ -157,67 +185,11 @@ function MenuPage() {
                   </button>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
-
-      {/* Tea picker dialog */}
-      {picker && (
-        <div
-          className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm grid place-items-center px-5 animate-fade-up"
-          onClick={() => setPicker(null)}
-        >
-          <div
-            className="glass-strong rounded-3xl p-6 w-full max-w-md shadow-gold space-y-5"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <div className="text-gold text-xs font-bold tracking-widest">⸺ اختار نوع الشاي</div>
-                <h3 className="text-2xl font-extrabold mt-1">{picker.name}</h3>
-              </div>
-              <button
-                onClick={() => setPicker(null)}
-                className="size-9 grid place-items-center rounded-lg hover:bg-secondary/50 text-muted-foreground"
-                aria-label="close"
-              >
-                <X className="size-5" />
-              </button>
-            </div>
-
-            <div className="space-y-3 max-h-72 overflow-auto pr-1">
-              {picks.map((sel, idx) => (
-                <div key={idx} className="space-y-2">
-                  <div className="text-sm font-bold text-muted-foreground">شاي #{idx + 1}</div>
-                  <div className="grid grid-cols-3 gap-2">
-                    {TEA_OPTIONS.map((opt) => (
-                      <button
-                        key={opt}
-                        onClick={() =>
-                          setPicks((arr) => arr.map((v, i) => (i === idx ? opt : v)))
-                        }
-                        className={`py-2.5 rounded-xl text-sm font-bold transition-all ${
-                          sel === opt ? "btn-gold shadow-gold" : "glass text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        {opt}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <button
-              onClick={confirmPicker}
-              className="w-full btn-gold rounded-xl py-3.5 font-extrabold"
-            >
-              أضف للسلة
-            </button>
-          </div>
-        </div>
-      )}
     </>
   );
 }
