@@ -228,6 +228,20 @@ function OrderPage() {
               )}
             </div>
 
+            {/* Notes */}
+            <div className="space-y-2">
+              <label htmlFor="order-notes" className="text-sm font-bold block">أي تفاصيل</label>
+              <textarea
+                id="order-notes"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="اكتب أي ملاحظات أو تفاصيل خاصة بالطلب..."
+                rows={3}
+                maxLength={500}
+                className="w-full glass rounded-xl p-3 text-sm bg-transparent outline-none focus:ring-2 focus:ring-gold/50 resize-none"
+              />
+            </div>
+
             {/* Totals */}
             <div className="border-t border-border/50 pt-4 space-y-2 text-sm">
               <div className="flex justify-between text-muted-foreground">
