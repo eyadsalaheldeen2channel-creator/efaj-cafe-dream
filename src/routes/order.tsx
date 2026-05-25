@@ -185,25 +185,31 @@ function OrderPage() {
             {/* Promo code */}
             <div className="space-y-2">
               {!promo ? (
-                <div className="flex gap-2">
-                  <div className="relative flex-1">
-                    <Tag className="size-4 text-gold absolute right-3 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="text"
-                      value={promoInput}
-                      onChange={(e) => setPromoInput(e.target.value)}
-                      placeholder="كود الخصم"
-                      className="w-full glass rounded-xl py-2.5 pr-10 pl-3 text-sm bg-transparent outline-none focus:ring-2 focus:ring-gold/50"
-                    />
+                promoUsed ? (
+                  <div className="text-xs text-muted-foreground glass rounded-xl px-3 py-2.5 text-center">
+                    تم استخدام كود الخصم — مسموح بمرة واحدة بس لكل زبون
                   </div>
-                  <button
-                    onClick={applyPromo}
-                    disabled={!promoInput.trim()}
-                    className="btn-outline-gold rounded-xl px-4 text-sm font-bold disabled:opacity-50"
-                  >
-                    تفعيل
-                  </button>
-                </div>
+                ) : (
+                  <div className="flex gap-2">
+                    <div className="relative flex-1">
+                      <Tag className="size-4 text-gold absolute right-3 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        value={promoInput}
+                        onChange={(e) => setPromoInput(e.target.value)}
+                        placeholder="كود الخصم"
+                        className="w-full glass rounded-xl py-2.5 pr-10 pl-3 text-sm bg-transparent outline-none focus:ring-2 focus:ring-gold/50"
+                      />
+                    </div>
+                    <button
+                      onClick={applyPromo}
+                      disabled={!promoInput.trim()}
+                      className="btn-outline-gold rounded-xl px-4 text-sm font-bold disabled:opacity-50"
+                    >
+                      تفعيل
+                    </button>
+                  </div>
+                )
               ) : (
                 <div className="flex items-center justify-between glass rounded-xl px-3 py-2.5">
                   <div className="flex items-center gap-2 text-sm">
