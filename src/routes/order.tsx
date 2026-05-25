@@ -28,6 +28,7 @@ function OrderPage() {
   const [promoInput, setPromoInput] = useState("");
   const [promo, setPromo] = useState<{ code: string; percent: number } | null>(null);
   const [promoUsed, setPromoUsed] = useState(false);
+  const [notes, setNotes] = useState("");
 
   useEffect(() => {
     try {
@@ -70,7 +71,7 @@ function OrderPage() {
   };
 
   const waMessage = encodeURIComponent(
-    `طلب جديد من EFAJ:\n${items.map((i) => `• ${i.p.name} × ${i.qty} = ${i.p.price * i.qty} ج.م`).join("\n")}\n\nالإجمالي: ${total} ج.م\nطريقة الاستلام: ${mode === "delivery" ? "توصيل" : "استلام من الفرع"}`
+    `طلب جديد من EFAJ:\n${items.map((i) => `• ${i.p.name} × ${i.qty} = ${i.p.price * i.qty} ج.م`).join("\n")}\n\nالإجمالي: ${total} ج.م\nطريقة الاستلام: ${mode === "delivery" ? "توصيل" : "استلام من الفرع"}${notes.trim() ? `\nملاحظات: ${notes.trim()}` : ""}`
   );
 
   return (
@@ -225,6 +226,20 @@ function OrderPage() {
                   </button>
                 </div>
               )}
+            </div>
+
+            {/* Notes */}
+            <div className="space-y-2">
+              <label htmlFor="order-notes" className="text-sm font-bold block">أي تفاصيل</label>
+              <textarea
+                id="order-notes"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="اكتب أي ملاحظات أو تفاصيل خاصة بالطلب..."
+                rows={3}
+                maxLength={500}
+                className="w-full glass rounded-xl p-3 text-sm bg-transparent outline-none focus:ring-2 focus:ring-gold/50 resize-none"
+              />
             </div>
 
             {/* Totals */}
