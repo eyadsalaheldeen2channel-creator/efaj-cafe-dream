@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Minus, Plus, Trash2, ShoppingBag, Truck, Store, MessageCircle, Tag, Check } from "lucide-react";
 import { toast } from "sonner";
 import { Layout } from "@/components/Layout";
@@ -27,16 +27,31 @@ function OrderPage() {
   const [mode, setMode] = useState<"delivery" | "pickup">("delivery");
   const [promoInput, setPromoInput] = useState("");
   const [promo, setPromo] = useState<{ code: string; percent: number } | null>(null);
+  const [promoUsed, setPromoUsed] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (typeof window !== "undefined" && localStorage.getItem("efaj_promo_used") === "1") {
+        setPromoUsed(true);
+      }
+    } catch {}
+  }, []);
 
   const delivery = mode === "delivery" ? 1 : 0;
   const discount = useMemo(() => (promo ? Math.round(subtotal * promo.percent) / 1 : 0), [promo, subtotal]);
   const total = useMemo(() => Math.max(0, subtotal - discount) + delivery, [subtotal, discount, delivery]);
 
   const applyPromo = () => {
+    if (promoUsed) {
+      toast.error("الكود ده اتستخدم قبل كده — مسموح بمرة واحدة بس");
+      return;
+    }
     const code = promoInput.trim().toUpperCase();
     const codes: Record<string, number> = { EFAJ25: 0.25, EFAJ10: 0.10 };
     if (codes[code]) {
       setPromo({ code, percent: codes[code] });
+      setPromoUsed(true);
+      try { localStorage.setItem("efaj_promo_used", "1"); } catch {}
       toast.success(`تم تفعيل خصم ${codes[code] * 100}%`);
     } else {
       toast.error("كود الخصم غير صحيح");
