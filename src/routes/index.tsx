@@ -272,6 +272,9 @@ function HomePage() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
       <PricingSection />
     </>
   );
