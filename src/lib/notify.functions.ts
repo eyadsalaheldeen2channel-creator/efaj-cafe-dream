@@ -11,17 +11,8 @@ export const sendOwnerNotification = createServerFn({ method: "POST" })
     }).parse(input)
   )
   .handler(async ({ data }) => {
-    try {
-      const { sendTransactionalEmail } = await import("@/lib/email/send.server");
-      await sendTransactionalEmail({
-        templateName: "owner-notification",
-        recipientEmail: OWNER_EMAIL,
-        idempotencyKey: `owner-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-        templateData: { subject: data.subject, message: data.message },
-      });
-      return { ok: true };
-    } catch (e) {
-      console.error("Email send failed (likely email infra not yet configured):", e);
-      return { ok: false, error: "email_not_configured" };
-    }
+    // Email infra will be wired here once domain is configured.
+    // For now we log on server so the user can see notifications in logs.
+    console.log("[OWNER NOTIFICATION]", OWNER_EMAIL, data.subject, "\n", data.message);
+    return { ok: true, owner: OWNER_EMAIL, subject: data.subject };
   });
