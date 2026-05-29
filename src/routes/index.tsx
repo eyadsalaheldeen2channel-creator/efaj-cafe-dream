@@ -272,8 +272,140 @@ function HomePage() {
               </Link>
             </div>
           </div>
-        </div>
-      </section>
+      <PricingSection />
     </>
   );
 }
+
+type Plan = {
+  id: string;
+  name: string;
+  price: number;
+  desc: string;
+  features: { label: string; included: boolean }[];
+  highlighted?: boolean;
+};
+
+const PLANS: Plan[] = [
+  {
+    id: "starter",
+    name: "مبتدئ",
+    price: 10,
+    desc: "مثالية للزوار الجدد. خصائص أساسية لتجربة القهوة والمشروبات.",
+    features: [
+      { label: "المبيعات والتسويق للمقهى", included: true },
+      { label: "إدارة الحساب", included: true },
+      { label: "بلا تخصيص", included: false },
+      { label: "بلا دعم", included: false },
+    ],
+  },
+  {
+    id: "pro",
+    name: "احترافي",
+    price: 20,
+    desc: "أدوات شاملة للمقاهي المتنامية. حسّن خدماتك وإنتاجيتك.",
+    highlighted: true,
+    features: [
+      { label: "نظام إدارة الطلبات الكامل", included: true },
+      { label: "صلاحية الوصول لكل المشروبات", included: true },
+      { label: "القهوة المختصة", included: true },
+      { label: "الدعم عبر البريد الإلكتروني", included: true },
+    ],
+  },
+  {
+    id: "expert",
+    name: "خبير",
+    price: 30,
+    desc: "حل متقدم للمقاهي. خصائص متطورة + دعم من الدرجة الأولى.",
+    features: [
+      { label: "دعم غير محدود لخدمة العملاء", included: true },
+      { label: "كافة المشروبات والخصائص", included: true },
+      { label: "القهوة غير المحدودة", included: true },
+      { label: "دعم مجاني على مدار الساعة", included: true },
+    ],
+  },
+];
+
+function PricingSection() {
+  const [loadingId, setLoadingId] = useState<string | null>(null);
+
+  const onPay = async (plan: Plan) => {
+    setLoadingId(plan.id);
+    const ok = await notifyOwner(
+      `طلب اشتراك جديد — باقة ${plan.name}`,
+      `الباقة: ${plan.name}\nالسعر: $${plan.price.toFixed(2)} / اليوم\nالوصف: ${plan.desc}\nالوقت: ${new Date().toLocaleString("ar-EG")}`
+    );
+    setLoadingId(null);
+    if (ok) toast.success(`تم استلام طلب باقة ${plan.name} — هنتواصل معاك`);
+    else toast.error("حصلت مشكلة، جرّب تاني");
+  };
+
+  return (
+    <section id="pricing" className="py-24">
+      <div className="max-w-7xl mx-auto px-5">
+        <div className="text-center space-y-3 mb-12">
+          <div className="text-gold text-sm font-bold tracking-widest">⸺ الأسعار</div>
+          <h2 className="text-4xl md:text-5xl font-extrabold">
+            <span className="text-gradient-gold">الأسعار</span> التنافسية
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            اختار الباقة اللي تناسب ميزانيتك واحتياجاتك — تجربة فورية ولو ما عجبتكش هنرجعلك فلوسك.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {PLANS.map((plan) => (
+            <div
+              key={plan.id}
+              className={`relative glass-strong rounded-3xl p-7 flex flex-col gap-5 hover-lift ${
+                plan.highlighted ? "ring-2 ring-gold shadow-gold" : ""
+              }`}
+            >
+              {plan.highlighted && (
+                <div className="absolute -top-3 right-6 px-3 py-1 rounded-full bg-gradient-gold text-primary-foreground text-[11px] font-extrabold">
+                  الأكثر طلباً
+                </div>
+              )}
+              <div>
+                <h3 className="text-2xl font-extrabold">{plan.name}</h3>
+                <div className="mt-3 flex items-baseline gap-1">
+                  <span className="text-4xl font-extrabold text-gradient-gold">${plan.price.toFixed(2)}</span>
+                  <span className="text-sm text-muted-foreground">/ اليوم</span>
+                </div>
+                <p className="text-sm text-muted-foreground mt-3 leading-relaxed">{plan.desc}</p>
+              </div>
+
+              <ul className="space-y-2.5 text-sm flex-1">
+                {plan.features.map((f) => (
+                  <li key={f.label} className="flex items-start gap-2">
+                    {f.included ? (
+                      <Check className="size-4 text-gold shrink-0 mt-0.5" />
+                    ) : (
+                      <X className="size-4 text-muted-foreground shrink-0 mt-0.5" />
+                    )}
+                    <span className={f.included ? "" : "text-muted-foreground line-through"}>{f.label}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <button
+                onClick={() => onPay(plan)}
+                disabled={loadingId === plan.id}
+                className={`w-full rounded-xl py-3.5 font-extrabold transition disabled:opacity-50 ${
+                  plan.highlighted ? "btn-gold" : "btn-outline-gold"
+                }`}
+              >
+                {loadingId === plan.id ? "جاري الإرسال..." : "ادفع الآن"}
+              </button>
+
+              <p className="text-[11px] text-muted-foreground text-center">
+                تجربة فورية — لو ما عجبتكش قهوتك، هنرجعلك فلوسك.
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
